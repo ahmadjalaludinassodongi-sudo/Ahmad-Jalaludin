@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Neng Agni Fajriah ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: muncul 1s ease-in-out;
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 36px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .emoji {
+            font-size: 50px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yes {
+            background: linear-gradient(135deg, #ff4081, #e91e63);
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.4);
+        }
+
+        #no {
+            background: #ccc;
+            color: #666;
+        }
+
+        #no:hover {
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+        }
+
+        #hasil {
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #e91e63;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff4081;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>✨ Ada Yang Mau Aku Tanyain ✨</h1>
+        <div class="emoji">❤️</div>
+        
+        <p>Halo Neng Agni Fajriah... 😊</p>
+        <p>Aku mau tanya sesuatu yang penting banget...</p>
+        <p style="font-size: 24px; margin-top: 30px; font-weight: bold;">
+            Mau gak jadi pacar aku? 💕
+        </p>
+
+        <div class="buttons">
+            <button id="yes">YA! ❤️</button>
+            <button id="no">Tidak</button>
+        </div>
+
+        <div id="hasil" class="hidden"></div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes');
+        const noBtn = document.getElementById('no');
+        const hasil = document.getElementById('hasil');
+
+        yesBtn.addEventListener('click', function() {
+            hasil.classList.remove('hidden');
+            hasil.innerHTML = '🎉 YEEESSS!!! Aku sayang kamu! 💕💕💕<br><br>Terima kasih udah menerima aku... 😭❤️';
+            createConfetti();
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+        });
+
+        noBtn.addEventListener('click', function() {
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = ['#ff4081', '#e91e63', '#ff6f9f', '#ffb3ba'][Math.floor(Math.random() * 4)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
